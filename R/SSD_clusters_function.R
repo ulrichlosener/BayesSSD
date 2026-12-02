@@ -7,8 +7,10 @@
 #'@param n2 Numeric. Total number of clusters
 #'@param ndatasets Numeric. Number of data sets that the user wants to generate to determine the sample size.
 #'@param rho Numeric. Intraclass correlation
-#'@param BF_thresh Numeric. Value of the Bayes factor that is going to be the threshold.
-#'@param eta Numeric. Probability of exceeding Bayes Factor threshold.
+#'@param BF_thresh1 Numeric. Value of the Bayes factor that is going to be the threshold.
+#'@param BF_thresh0 Numeric. Value of the Bayes factor that is going to be the threshold.
+#'@param eta1 Numeric. Probability of exceeding Bayes Factor threshold.
+#'@param eta0 Numeric. Probability of exceeding Bayes Factor threshold.
 #'@param fixed Character. Indicating which sample is fixed (n1 or n2)
 #'@param b_fract Numeric. Fraction of information used to specify the prior distribution.
 #'@param max Maximum sample size.
@@ -16,8 +18,8 @@
 #' @export
 #' @return Returns the result of the SSD procedure for CRT
 #' @examples
-#' SSD_crt_null(eff_size, n1 = 15, n2 = 30,
-#' ndatasets = 100, rho, BF_thresh1, BF_thresh0,
+#' SSD_crt_null(eff_size = 0.5, n1 = 15, n2 = 30,
+#' ndatasets = 100, rho = 0.1, BF_thresh1 = 3, BF_thresh0 = 3,
 #' eta1 = 0.8, eta0 = 0.8, fixed = "n2", b_fract = 3,
 #' max = 1000, batch_size = 100)
 

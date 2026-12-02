@@ -3,12 +3,12 @@
 
 #'@title Sample Size Determination for Cluster Randomized Trials
 #'@description SSD for CRT
-#'@param eff.size Numeric. Effect size
+#'@param eff_size Numeric. Effect size
 #'@param n1 Numeric. Cluster size
 #'@param n2 Numeric. Total number of clusters.
-#'@param n.datasets Numeric. Number of data sets that the user wants to generate to determine the sample size.
+#'@param ndatasets Numeric. Number of data sets that the user wants to generate to determine the sample size.
 #'@param rho Numeric. Intraclass correlation
-#'@param BF.thresh Numeric. Value of the Bayes factor that is going to be the threshold.
+#'@param BF_thresh Numeric. Value of the Bayes factor that is going to be the threshold.
 #'@param eta Numeric. Probability of exceeding Bayes Factor threshold.
 #'@param fixed Character. Indicating which sample is fixed (n1 or n2)
 #'@param max Maximum sample size.
@@ -16,8 +16,8 @@
 #' @export
 #' @return Returns the result of the SSD procedure for CRT
 #' @examples
-#' SSD_crt_inform(eff_size, n1 = 15, n2 = 30,
-#' ndatasets = 100, rho, BF_thresh, eta = 0.8,
+#' SSD_crt_inform(eff_size = 0.5, n1 = 15, n2 = 30,
+#' ndatasets = 100, rho = 0.1, BF_thresh = 3, eta = 0.8,
 #' fixed = 'n2', max = 1000, batch_size = 100)
 
 SSD_crt_inform <- function(eff_size, n1 = 15, n2 = 30, ndatasets = 1000, rho, BF_thresh,
