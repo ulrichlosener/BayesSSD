@@ -8,7 +8,14 @@ The function `SSD_crt_null` performs Bayesian SSD for cluster randomized trials 
 
 You can download the package from GitHub via `devtools::install_github("ulrichlosener/BayesSSD")`.
 
-## Installation
+## Installation from R-Universe
+To install the latest release version of `BayesSSD` from R-Universe:
+
+```
+install.packages('BayesSSD', repos = c('https://ulrichlosener.r-universe.dev', 'https://cloud.r-project.org'))
+```
+
+## Installation from GitHub
 To install the latest release version of `BayesSSD` from GitHub follow these steps:
 
 ```
