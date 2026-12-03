@@ -8,7 +8,7 @@ SSD_crt_null(
   eff_size,
   n1 = 15,
   n2 = 30,
-  ndatasets = 1000,
+  ndatasets = 100,
   rho,
   BF_thresh1,
   BF_thresh0,
@@ -31,6 +31,14 @@ SSD_crt_null(
 
 \item{rho}{Numeric. Intraclass correlation}
 
+\item{BF_thresh1}{Numeric. Value of the Bayes factor that is going to be the threshold.}
+
+\item{BF_thresh0}{Numeric. Value of the Bayes factor that is going to be the threshold.}
+
+\item{eta1}{Numeric. Probability of exceeding Bayes Factor threshold.}
+
+\item{eta0}{Numeric. Probability of exceeding Bayes Factor threshold.}
+
 \item{fixed}{Character. Indicating which sample is fixed (n1 or n2)}
 
 \item{b_fract}{Numeric. Fraction of information used to specify the prior distribution.}
@@ -38,10 +46,6 @@ SSD_crt_null(
 \item{max}{Maximum sample size.}
 
 \item{batch_size}{This parameter determines the size of batches used during the fitting of the multilevel model.}
-
-\item{BF_thresh}{Numeric. Value of the Bayes factor that is going to be the threshold.}
-
-\item{eta}{Numeric. Probability of exceeding Bayes Factor threshold.}
 }
 \value{
 Returns the result of the SSD procedure for CRT
@@ -50,8 +54,8 @@ Returns the result of the SSD procedure for CRT
 SSD for CRT
 }
 \examples{
-SSD_crt_null(eff_size, n1 = 15, n2 = 30,
-ndatasets = 1000, rho, BF_thresh1, BF_thresh0,
+SSD_crt_null(eff_size = 0.5, n1 = 15, n2 = 30,
+ndatasets = 100, rho = 0.1, BF_thresh1 = 3, BF_thresh0 = 3,
 eta1 = 0.8, eta0 = 0.8, fixed = "n2", b_fract = 3,
 max = 1000, batch_size = 100)
 }

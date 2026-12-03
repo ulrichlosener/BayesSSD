@@ -16,8 +16,6 @@ calc_aafbf(type, estimates, sigma, b, n_eff)
 \item{b}{Numerical. Fraction of information to specify the prior.}
 
 \item{n_eff}{Effective sample size.}
-
-\item{n}{numeric. Effective sample size.}
 }
 \description{
 aafbf

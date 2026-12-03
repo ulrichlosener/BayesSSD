@@ -5,7 +5,6 @@
 #' @param ndatasets Numeric. Number of data sets that the user wants to generate to determine the sample size
 #' @param n1 Numeric. Cluster size
 #' @param n2 Numeric. Total number of clusters.
-#' @param rho Numeric. Intraclass correlation
 #' @param var_u0 Numeric. Between-cluster variance. Variance at the cluster level.
 #' @param var_e Numeric. Within-cluster variance.
 #' @param mean_interv Numeric. Equivalent to the effect size.
@@ -41,9 +40,9 @@ gen_CRT_data <- function(ndatasets = ndatasets, n1 = n1, n2 = n2, var_u0 = var_u
   # Data generation ----------------------------------------------------------
   for (iter in seq(ndatasets)) {
     set.seed((iter + 90) * iter)
-    u0 <- rnorm(n2, 0, sqrt(var_u0))
+    u0 <- stats::rnorm(n2, 0, sqrt(var_u0))
     u0 <- rep(u0, each = n1)
-    e <- rnorm(n1 * n2, 0, sqrt(var_e))
+    e <- stats::rnorm(n1 * n2, 0, sqrt(var_e))
     resp <- mean_control * control + mean_interv * intervention + u0 + e
     #Data frame
     data_list[[iter]] <- cbind(resp, intervention, control, id)
@@ -65,7 +64,7 @@ gen_CRT_data <- function(ndatasets = ndatasets, n1 = n1, n2 = n2, var_u0 = var_u
   marker <- lapply(output_lmer, marker_func) # Mark singularity
   singular_datasets <- Reduce("+", marker) # How many are singular?
 
-  estimates <- lapply(output_lmer, fixef)                 # Means
+  estimates <- lapply(output_lmer, lme4::fixef)           # Means
   cov_intervention <- lapply(output_lmer, varcov, 1)      # Covariance
   cov_control <- lapply(output_lmer, varcov, 4)
   cov_list <- Map(list, cov_intervention, cov_control)

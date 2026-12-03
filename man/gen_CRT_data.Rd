@@ -28,8 +28,6 @@ gen_CRT_data(
 \item{mean_interv}{Numeric. Equivalent to the effect size.}
 
 \item{batch_size}{This parameter determines the size of batches used during the fitting of the multilevel model.}
-
-\item{rho}{Numeric. Intraclass correlation}
 }
 \description{
 data generation

@@ -28,8 +28,8 @@
 #' SSD_longit(eta=.8, attrition="weibull", params=c(.5,1),
 #' m=100, t.points=c(0,1,2,3,4), var.u0=0.01,
 #' var.u1=.1, var.e=.01, cov=0, eff.sizes=c(0, .5, .8),
-#' BFthres=5, log.grow=F, seed=NULL,
-#' hypothesis="a<b<c", PMPthres=.9, sensitivity=F, tol=.001,
+#' BFthres=5, log.grow=FALSE, seed=NULL,
+#' hypothesis="a<b<c", PMPthres=.9, sensitivity=FALSE, tol=.001,
 #' N.max=1000)
 
 SSD_longit <- function(eta=.8,
@@ -46,9 +46,9 @@ SSD_longit <- function(eta=.8,
                        var.u1=.1,
                        var.e=.026,
                        cov=0,
-                       log.grow=F,
+                       log.grow=FALSE,
                        seed=NULL,
-                       sensitivity=F,
+                       sensitivity=FALSE,
                        tol=.01,
                        N.max=1000,
                        N.min=30,
@@ -88,7 +88,7 @@ SSD_longit <- function(eta=.8,
     stuck <- FALSE                                            # indicator if algorithm is stuck on repeated sample size
     j <- 1                                                    # iteration counter
     av_it <- round(log((N.max - N.min + 1), base=2))          # approximation of average numbers of iterations
-    pb <- txtProgressBar(min = 0, max = 1, style = 3)         # progress bar
+    pb <- utils::txtProgressBar(min = 0, max = 1, style = 3)  # progress bar
     pow <- list()                                             # initialize power
     prop_simple <- list()                                     # initialize proportion of simplified models
     N_min <- N.min                                            # initialize lower bound of sample sizes
@@ -156,8 +156,8 @@ SSD_longit <- function(eta=.8,
         }
 
         progress <- min(j/av_it, 0.99)
-        setTxtProgressBar(pb, progress) # update progress bar
-        flush.console()          # clear console
+        utils::setTxtProgressBar(pb, progress) # update progress bar
+        utils::flush.console()          # clear console
         j <- j+1                 # update iteration number
       }
 
@@ -243,13 +243,13 @@ SSD_longit <- function(eta=.8,
           }
 
           progress <- min(j/av_it, 0.99)
-          setTxtProgressBar(pb, progress) # update progress bar
-          flush.console()
+          utils::setTxtProgressBar(pb, progress) # update progress bar
+          utils::flush.console()
           cat("  of analysis", i, "/ 3")
           j <- j+1                 # update iteration number
           progress <- min(j/av_it, 0.99)
-          setTxtProgressBar(pb, progress) # update progress bar
-          flush.console()          # clear console
+          utils::setTxtProgressBar(pb, progress) # update progress bar
+          utils::flush.console()          # clear console
         }
 
         # return result for each b
@@ -288,7 +288,7 @@ SSD_longit <- function(eta=.8,
     stop(e)  # Re-throw the error
   })
 
-  setTxtProgressBar(pb, 1) # set progressbar to maximum at the end of SSD
+  utils::setTxtProgressBar(pb, 1) # set progressbar to maximum at the end of SSD
   close(pb) # close progressbar
 
   # print and return results

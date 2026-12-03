@@ -23,8 +23,8 @@
 SSD_crt_inform <- function(eff_size, n1 = 15, n2 = 30, ndatasets = 1000, rho, BF_thresh,
                            eta = 0.8, fixed = 'n2', max = 1000, batch_size = 100) {
     # Libraries -----------------
-    library(lme4)
-    library(dplyr)
+    # library(lme4)
+    # library(dplyr)
 
     # Warnings
     if (is.numeric(c(eff_size, n1, n2, ndatasets, rho, BF_thresh, eta, max, batch_size)) == FALSE)

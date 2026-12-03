@@ -18,11 +18,17 @@ SSD_crt_inform(
 )
 }
 \arguments{
+\item{eff_size}{Numeric. Effect size}
+
 \item{n1}{Numeric. Cluster size}
 
 \item{n2}{Numeric. Total number of clusters.}
 
+\item{ndatasets}{Numeric. Number of data sets that the user wants to generate to determine the sample size.}
+
 \item{rho}{Numeric. Intraclass correlation}
+
+\item{BF_thresh}{Numeric. Value of the Bayes factor that is going to be the threshold.}
 
 \item{eta}{Numeric. Probability of exceeding Bayes Factor threshold.}
 
@@ -31,12 +37,6 @@ SSD_crt_inform(
 \item{max}{Maximum sample size.}
 
 \item{batch_size}{This parameter determines the size of batches used during the fitting of the multilevel model.}
-
-\item{eff.size}{Numeric. Effect size}
-
-\item{n.datasets}{Numeric. Number of data sets that the user wants to generate to determine the sample size.}
-
-\item{BF.thresh}{Numeric. Value of the Bayes factor that is going to be the threshold.}
 }
 \value{
 Returns the result of the SSD procedure for CRT
@@ -45,7 +45,7 @@ Returns the result of the SSD procedure for CRT
 SSD for CRT
 }
 \examples{
-SSD_crt_inform(eff_size, n1 = 15, n2 = 30,
-ndatasets = 1000, rho, BF_thresh, eta = 0.8,
+SSD_crt_inform(eff_size = 0.5, n1 = 15, n2 = 30,
+ndatasets = 100, rho = 0.1, BF_thresh = 3, eta = 0.8,
 fixed = 'n2', max = 1000, batch_size = 100)
 }

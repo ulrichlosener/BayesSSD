@@ -16,7 +16,7 @@
 #' @export
 #' @return Returns the Bayes Factor or Posterior Model Probabilities for the hypothesis.
 #' @examples
-#' get_bf(N=100, attrition="weibull", params=list(.8,1),
+#' get_bf(N=100, attrition="weibull", params=c(.8,1),
 #' hypothesis=list("a<b<c","a=b=c"), t.points=c(0,1,2))
 
 get_bf <- function(N=100,
@@ -72,13 +72,13 @@ get_bf <- function(N=100,
     # generate data
     multinorm <- MASS::mvrnorm(n=N, mu=c(0,0), Sigma=matrix(c(var.u0, cov, cov, var.u1), 2, 2)) # draw random effects
     treat_coefs <- eff.sizes * sqrt(var.u1)
-    treat_dummies <- model.matrix(~ treat - 1, data = dat0)
+    treat_dummies <- stats::model.matrix(~ treat - 1, data = dat0)
 
     components <- list(
       u0 = rep(multinorm[, 1], each=n),                 # random intercepts
       u1 = rep(multinorm[, 2], each=n) * t,             # random slopes
       treatments = (treat_dummies %*% treat_coefs) * t, # betas * dummies * time
-      error = rnorm(N * n, 0, sqrt(var.e))              # residual
+      error = stats::rnorm(N * n, 0, sqrt(var.e))       # residual
     )
 
 
@@ -112,13 +112,13 @@ get_bf <- function(N=100,
     # generate data
     multinorm <- MASS::mvrnorm(n=N_tot, mu=c(0, 0), Sigma=matrix(c(var.u0, cov, cov, var.u1), 2, 2))
     treat_coefs <- eff.sizes * sqrt(var.u1)
-    treat_dummies <- model.matrix(~ treat - 1, data = dat0)
+    treat_dummies <- stats::model.matrix(~ treat - 1, data = dat0)
 
     components <- list(
       u0 = rep(multinorm[, 1], each=n),
       u1 = rep(multinorm[, 2], each=n) * t,
       treatments = (treat_dummies %*% treat_coefs) * t,
-      error = rnorm(N_tot * n, 0, sqrt(var.e))
+      error = stats::rnorm(N_tot * n, 0, sqrt(var.e))
     )
 
   } else { # in case the number of sample sizes is not 1 or equal to the number of conditions
@@ -160,7 +160,7 @@ get_bf <- function(N=100,
       dat$id,
       function(idx) {
         hazards <- dat$hazard[idx]
-        dropout <- rbinom(n - 1, 1, hazards[-n])
+        dropout <- stats::rbinom(n - 1, 1, hazards[-n])
         fd <- which(dropout == 1)[1]
 
         if (is.na(fd)) {
@@ -213,7 +213,7 @@ get_bf <- function(N=100,
   est <- fix_ef[slope_names]
   names(est) <- cond_letters # name them for bain
   Sigma <- lapply(slope_names, function(nm) {
-    as.matrix(vcov(model)[nm, nm, drop = FALSE])
+    as.matrix(stats::vcov(model)[nm, nm, drop = FALSE])
   })
 
   # Hypothesis testing ---------------------------------------------------------

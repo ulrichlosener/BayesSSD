@@ -19,9 +19,9 @@ SSD_longit(
   var.u1 = 0.1,
   var.e = 0.026,
   cov = 0,
-  log.grow = F,
+  log.grow = FALSE,
   seed = NULL,
-  sensitivity = F,
+  sensitivity = FALSE,
   tol = 0.01,
   N.max = 1000,
   N.min = 30,
@@ -81,7 +81,7 @@ Perform simulation-based Bayesian sample size determination
 SSD_longit(eta=.8, attrition="weibull", params=c(.5,1),
 m=100, t.points=c(0,1,2,3,4), var.u0=0.01,
 var.u1=.1, var.e=.01, cov=0, eff.sizes=c(0, .5, .8),
-BFthres=5, log.grow=F, seed=NULL,
-hypothesis="a<b<c", PMPthres=.9, sensitivity=F, tol=.001,
+BFthres=5, log.grow=FALSE, seed=NULL,
+hypothesis="a<b<c", PMPthres=.9, sensitivity=FALSE, tol=.001,
 N.max=1000)
 }

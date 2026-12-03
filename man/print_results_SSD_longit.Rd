@@ -7,10 +7,10 @@
 print_results_SSD_longit(result)
 }
 \arguments{
-\item{result}{object containing the result of SSD_longit}
+\item{result}{list containing the result of SSD_longit}
 }
 \description{
-print results
+print and format results from the SSD_longit function.
 }
 \details{
 Print results for the function SSD_longit

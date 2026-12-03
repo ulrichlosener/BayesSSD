@@ -1,7 +1,7 @@
 #' Calculate the effective sample size in a multilevel model with attrition for multiple treatment groups
 #'
-#' @param model A multilevel model of class 'mermod' (specifically 'lmerMod') with ≥2 treatment conditions
-#' @param surviv Vector (or list of vectors) containing the proportion of subjects remaining at each timepoint
+#' @param model A multilevel model of class 'merMod' (specifically 'lmerMod') with ≥2 treatment conditions
+#' @param surviv Vector or list of one or more vectors  containing the proportion of subjects remaining at each timepoint
 #'
 #' @return Returns the effective sample size for each treatment condition's effects
 #' @importFrom lme4 VarCorr getME
@@ -10,15 +10,18 @@
 #' @export
 #'
 #' @examples
-#' # Example with 3 treatment conditions
-#' library(lme4)
-#' library(Matrix)
-#' library(MASS)
-#' get_neff(model = lmermodel, N=100, t.points=c(0,1,2,3,4),
-#'         surviv=list(c(1,.9,.8,.6,.5), c(1,.85,.7,.5,.3),
-#'         c(1,.95,.9,.8,.7)))
+#' set.seed(1)
+#' d <- expand.grid(t = 0:2, id = 1:100)   # 100 persons x 3 measurement occasions, sorted by id
+#' d$treat <- factor(d$id %% 2)            # two conditions
+#' d$y <- rnorm(100)[d$id] + rnorm(100, 0.5)[d$id] * d$t + rnorm(300)
+#' m <- lme4::lmer(y ~ t * treat + (1 + t | id), data = d)
+#' get_neff(m, surviv = list(c(1, .9, .8), c(1, .8, .6)))
 
 get_neff <- function(model, surviv) {
+
+
+  # Convert "surviv" to a list if necessary
+  if (!is.list(surviv)) {surviv <- list(surviv)}
 
   # Extract number of subjects
   N <- as.numeric(lme4::ngrps(model))
@@ -39,7 +42,7 @@ get_neff <- function(model, surviv) {
 
   # Extract model components - optimized extraction
   reVar <- lme4::VarCorr(model)
-  sigma2 <- sigma(model)^2
+  sigma2 <- stats::sigma(model)^2
   Zt <- as.matrix(lme4::getME(model, "Zt")[1:2, 1:n, drop = FALSE])  # Correct matrix extraction
   Z <- t(Zt)
 

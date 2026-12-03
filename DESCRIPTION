@@ -14,8 +14,7 @@ Imports:
     lme4,
     future,
     future.apply,
-    bain,
-    dplyr
+    bain
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3

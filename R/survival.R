@@ -30,27 +30,27 @@ survival <- function(distributions, params, t.points) {
   # Define distribution functions
   dist_functions <- list(
     weibull = function(pars, time) {
-      if (length(pars) < 2) stop("Weibull needs omega, gamma.")
+      if (length(unlist(pars)) < 2) stop("Weibull needs omega, gamma.")
       (1-pars[1])^(time^pars[2])
     },
     modified_weibull = function(pars, time) {
-      if (length(pars) < 3) stop("Modified Weibull needs omega, gamma, kappa.")
+      if (length(unlist(pars)) < 3) stop("Modified Weibull needs omega, gamma, kappa.")
       exp(time^pars[2]*exp(pars[3]*(time-1))*log(1-pars[1]))
     },
     linear_exponential = function(pars, time) {
-      if (length(pars) < 2) stop("Linear-exponential needs omega, gamma.")
+      if (length(unlist(pars)) < 2) stop("Linear-exponential needs omega, gamma.")
       exp((.5*pars[2]+log(1-pars[1]))*time - .5*pars[2]*time^2)
     },
     log_logistic = function(pars, time) {
-      if (length(pars) < 2) stop("Log-logistic needs omega, gamma.")
+      if (length(unlist(pars)) < 2) stop("Log-logistic needs omega, gamma.")
       (1-pars[1])/((1-pars[1]) + pars[1]*time^pars[2])
     },
     gompertz = function(pars, time) {
-      if (length(pars) < 2) stop("Gompertz needs omega, gamma.")
+      if (length(unlist(pars)) < 2) stop("Gompertz needs omega, gamma.")
       exp((log(1-pars[1])/(exp(pars[2])-1))*(exp(pars[2]*time)-1))
     },
     nonparametric = function(pars, time) {
-      if (length(pars) != length(t.points)) stop("Non-parametric needs as many 'params' as 't.points'.")
+      if (length(unlist(pars)) != length(t.points)) stop("Non-parametric needs as many 'params' as 't.points'.")
       pars
     }
   )
