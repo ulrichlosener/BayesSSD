@@ -31,7 +31,7 @@ library(BayesSSD)                                                    # load Baye
 
 You can cite this R-package with the following citation:
 
- Lösener, U. , Barragan I., C. N. (2025). BayesSSD: Bayesian Sample Size Determination for Multilevel Models. (Version 0.2.0), R package.
+ Lösener, U. , Barragan I., C. N. (2025). BayesSSD: Bayesian Sample Size Determination for Multilevel Models. (Version 0.3.0), R package.
 
 ## Literature on BayesSSD
 
@@ -45,6 +45,7 @@ A number of papers have been published that refer to the method employed in this
 
 -   Lösener, U., & Moerbeek, M. (2026). Bayesian Sample-Size Determination for Longitudinal Trials With Attrition: The `BayesSSD` Package. *Advances in Methods and Practices in Psychological Science, 9*(3), 25152459261463494.
 
+-   Lösener, U. & Moerbeek, M. (under review). Bayesian Sample Size Determination for Contrast Testing in Longitudinal Psychological Trials. *Frontiers in Psychology*.
 
 ## Contributing and Contact Information
 
