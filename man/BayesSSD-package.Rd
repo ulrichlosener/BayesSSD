@@ -6,10 +6,15 @@
 \alias{BayesSSD-package}
 \title{BayesSSD: Bayesian sample size determination for multilevel models}
 \description{
-This package performs simulation-based Bayesian sample size determination (SSD) for multilevel models. For longitudinal SSD, use the function `SSD_longit`. In the longitudinal case, anticipated participant attrition can be taken into account.
+This package performs simulation-based Bayesian sample size determination (SSD) for multilevel models. For longitudinal SSD, use the function `SSD_longit`. In the longitudinal case, anticipated participant attrition can be taken into account. For cluster randomized trials, use `SSD_crt_null` when including the null hypothesis and `SSD_crt_inform` otherwise.
 }
 \author{
-\strong{Maintainer}: Ulrich Lösener \email{u.c.losener1@uu.nl}
+\strong{Maintainer}: Ulrich Lösener \email{u.c.losener1@uu.nl} (\href{https://orcid.org/0009-0007-2121-7427}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Camila Barragán Ibáñez \email{c.n.barraganibanez@uu.nl} (\href{https://orcid.org/0009-0001-5297-9746}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

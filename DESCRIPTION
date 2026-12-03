@@ -1,11 +1,9 @@
 Package: BayesSSD
 Title: Bayesian sample size determination for multilevel models
 Version: 0.3.0
-Authors@R: c(
-    person("Ulrich", "Lösener", email = "u.c.losener1@uu.nl", role = c("aut", "cre", "cph"), comment = c(ORCID = "0009-0007-2121-7427")),
-    person("Camila", "Barragán Ibáñez", email = "c.n.barraganibanez@uu.nl", role = c("aut", "cph"), comment = c(ORCID = "0009-0001-5297-9746"))
-) 
-Description: This package performs simulation-based Bayesian sample size determination (SSD) for multilevel models. For longitudinal SSD, use the function `SSD_longit`. In the longitudinal case, anticipated participant attrition can be taken into account.
+Authors@R: c(person("Ulrich", "Lösener", email = "u.c.losener1@uu.nl", role = c("aut", "cre", "cph"), comment = c(ORCID = "0009-0007-2121-7427")),
+             person("Camila", "Barragán Ibáñez", email = "c.n.barraganibanez@uu.nl", role = c("aut", "cph"), comment = c(ORCID = "0009-0001-5297-9746"))) 
+Description: This package performs simulation-based Bayesian sample size determination (SSD) for multilevel models. For longitudinal SSD, use the function `SSD_longit`. In the longitudinal case, anticipated participant attrition can be taken into account. For cluster randomized trials, use `SSD_crt_null` when including the null hypothesis and `SSD_crt_inform` otherwise.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
