@@ -1,4 +1,4 @@
-#' Calculate the Bayes Factor and posterior model probabilities
+#' Calculate the Bayes Factor and posterior model probabilities for longitudinal experiments
 #'
 #' @param N The total number of subjects or a vector with group sizes for each condition
 #' @param attrition The attrition pattern (FALSE for no attrition, otherwise "weibull", "modified_weibull", "linear_exponential", "log_logistic", "gompertz" or "non-parametric")

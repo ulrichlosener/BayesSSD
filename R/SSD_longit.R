@@ -1,4 +1,4 @@
-#' Perform simulation-based Bayesian sample size determination
+#' Perform simulation-based Bayesian sample size determination for longitudinal experiments with two or more conditions.
 #'
 #' @param eta The desired power level.
 #' @param hypothesis List of the hypotheses to be evaluated. Treatment groups are coded as `a`, `b`, `c`, etc.

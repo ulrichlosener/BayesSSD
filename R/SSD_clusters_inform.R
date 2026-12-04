@@ -1,5 +1,4 @@
-############# Sample Size Determination for Cluster Randomized Trials evaluating  #############
-############################### informative hypotheses ######################################
+#' Bayesian Sample Size Determination for Cluster Randomized Trials with informative hypotheses
 
 #'@title Sample Size Determination for Cluster Randomized Trials
 #'@description SSD for CRT

@@ -1,4 +1,4 @@
-####################### CALCULATE AAFBF #####################################
+#' Calculate the Approximate Adjusted Fractional Bayes Factor
 
 #' @title CALCULATE AAFBF
 #' @description aafbf

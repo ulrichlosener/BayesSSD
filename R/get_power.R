@@ -1,4 +1,4 @@
-#' Bayesian power calculation with attrition for three treatment conditions
+#' Calculate Bayesian power in longitudinal experiments
 #'
 #' @param attrition The attrition pattern (FALSE for no attrition, otherwise "weibull", "modified_weibull", "linear_exponential", "log_logistic", "gompertz" or "non-parametric")
 #' @param params The parameters passed to the survival function specified in "attrition". First parameter is omega, second is gamma.
