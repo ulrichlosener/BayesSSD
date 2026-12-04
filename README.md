@@ -23,8 +23,7 @@ install.packages("devtools")                                         # install d
 # For older devtools versions
 devtools::install_github("ulrichlosener/BayesSSD", upgrade="never")  # install BayesSSD from GitHub
 # For newer devtools versions
-pak::pak("urlichlosener/BayesSSD", upgrade=FALSE)
-library(BayesSSD)                                                    # load BayesSSD package
+pak::pak("ulrichlosener/BayesSSD")
 ```
 
 ## Citing the package
